@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-editorial: "Instrument Serif", Georgia, serif;
+
+  --color-paper: #090A0B;
+  --color-stone: #131416;
+  --color-charcoal: #171817;
+  --color-ink: #F5F4F0;
+  --color-muted: #9A9B9F;
+  --color-accent: #FF6338;
+}
+
+:root {
+  --bg-primary: #090A0B;
+  --bg-secondary: #131416;
+  --bg-stone: #1A1B1E;
+  --text-primary: #F5F4F0;
+  --text-secondary: #9A9B9F;
+  --accent: #FF6338;
+  --rule-light: rgba(245, 244, 240, 0.1);
+  --rule-dark: rgba(245, 244, 240, 0.14);
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-editorial-italic {
+  font-family: var(--font-serif-editorial);
+  font-style: italic;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.hairline-t {
+  border-top: 1px solid var(--rule-light);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.hairline-dark-t {
+  border-top: 1px solid var(--rule-dark);
+}
+
+.hairline-dark-b {
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090A0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 244, 240, 0.22);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6338;
+}
+
+/* Accessible focus style */
+:focus-visible {
+  outline: 2px solid #FF6338;
+  outline-offset: 3px;
+}
+
+@keyframes advybe-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.advybe-marquee {
+  animation: advybe-marquee 26s linear infinite;
+}
+
+.advybe-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advybe-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
