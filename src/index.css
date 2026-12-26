@@ -11,6 +11,20 @@
   --color-ink: #F5F4F0;
   --color-muted: #9A9B9F;
   --color-accent: #FF6338;
+
+  /* Theme tokens aligned with AdVybe blue/white/off-blue palette */
+  --color-background: #080E38;
+  --color-foreground: #F5F4F0;
+  --color-card: #0C144A;
+  --color-card-foreground: #F5F4F0;
+  --color-muted-foreground: #B8C7F0;
+  --color-border: rgba(191, 210, 255, 0.18);
+  --color-ring: #FF6338;
+  --color-chart-1: #FF6338;
+  --color-chart-2: #BFD2FF;
+  --color-chart-3: #5B7CFF;
+  --color-chart-4: #FF9A4D;
+  --color-chart-5: #FFFFFF;
 }
 
 :root {
@@ -22,6 +36,20 @@
   --accent: #FF6338;
   --rule-light: rgba(245, 244, 240, 0.1);
   --rule-dark: rgba(245, 244, 240, 0.14);
+
+  --background: #080E38;
+  --foreground: #F5F4F0;
+  --card: #0C144A;
+  --card-foreground: #F5F4F0;
+  --muted: #16216A;
+  --muted-foreground: #B8C7F0;
+  --border: rgba(191, 210, 255, 0.18);
+  --ring: #FF6338;
+  --chart-1: #FF6338;
+  --chart-2: #BFD2FF;
+  --chart-3: #5B7CFF;
+  --chart-4: #FF9A4D;
+  --chart-5: #FFFFFF;
 }
 
 html {
