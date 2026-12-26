@@ -54,13 +54,9 @@ export function App() {
         <main id="main-content">
           <AgencyHeroSection />
           <section
-            aria-label="Interactive brand capabilities typography"
-            className="hairline-b bg-[#070B2A]/45 backdrop-blur-xs overflow-x-clip"
+            aria-label="AdVybe core focus"
+            className="overflow-x-clip"
           >
-            <div className="mx-auto max-w-[1360px] px-5 pt-10 sm:px-8 lg:px-12 flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[#DCE4FF]/70">
-              <span className="font-display">Kinetic Typography</span>
-              <span>Hover or tap to shift</span>
-            </div>
             <LayeredText lines={ADVYBE_LAYERED_LINES} />
           </section>
           <StatementSection />

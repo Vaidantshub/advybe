@@ -116,7 +116,7 @@ export function LayeredText({
           handleClick();
         }
       }}
-      className={`mx-auto py-14 sm:py-20 font-display font-bold tracking-[-0.03em] uppercase text-[#F5F4F0] antialiased cursor-pointer select-none overflow-x-clip ${className}`}
+      className={`mx-auto py-14 sm:py-20 font-display font-bold tracking-[-0.03em] uppercase text-[#FFFFFF] antialiased cursor-pointer select-none overflow-x-clip ${className}`}
       style={{ fontSize: activeFontSize }}
     >
       <ul className="list-none p-0 m-0 flex flex-col items-center">
@@ -137,7 +137,7 @@ export function LayeredText({
               }
             >
               <p
-                className="px-3 sm:px-[15px] align-top whitespace-nowrap m-0"
+                className="px-3 sm:px-[15px] align-top whitespace-nowrap m-0 text-[#FFFFFF]"
                 style={{
                   height: `${activeLineHeight}px`,
                   lineHeight: `${activeLineHeight - (isMobile ? 2 : 5)}px`,
@@ -146,7 +146,7 @@ export function LayeredText({
                 {line.top}
               </p>
               <p
-                className="px-3 sm:px-[15px] align-top whitespace-nowrap m-0 text-[#FF8A5C]"
+                className="px-3 sm:px-[15px] align-top whitespace-nowrap m-0 text-[#BFD2FF]"
                 style={{
                   height: `${activeLineHeight}px`,
                   lineHeight: `${activeLineHeight - (isMobile ? 2 : 5)}px`,
