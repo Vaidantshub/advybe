@@ -3,6 +3,7 @@ import AgencyHeroSection from './components/AgencyHeroSection';
 import { ContactSection } from './components/ContactSection';
 import { CtaSection } from './components/CtaSection';
 import { Footer } from './components/Footer';
+import { PricingSection } from './components/PricingSection';
 import { ProcessSection } from './components/ProcessSection';
 import { ServicesSection } from './components/ServicesSection';
 import { StandardsSection } from './components/StandardsSection';
@@ -61,6 +62,7 @@ export function App() {
           </section>
           <StatementSection />
           <ServicesSection onSelectServiceForContact={setSelectedService} />
+          <PricingSection />
           <WorkSection />
           <WhySection />
           <ProcessSection />

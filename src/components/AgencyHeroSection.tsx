@@ -37,6 +37,10 @@ export default function AgencyHeroSection() {
       href: '#services',
     },
     {
+      title: 'Pricing',
+      href: '#pricing',
+    },
+    {
       title: 'Work',
       href: '#work',
     },
