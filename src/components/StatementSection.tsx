@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CurvedUnderline } from '@/components/ui/curved-underline';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -51,12 +52,15 @@ export const StatementSection: React.FC = () => {
             <h2
               id="brand-statement-heading"
               data-statement-reveal
-              className="font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.035em] text-[#F5F4F0]"
+              className="font-display text-[clamp(2rem,4.5vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.04em] text-white"
             >
               Good Marketing Gets Attention.{' '}
-              <span className="text-[#9A9B9F]">
+              <span className="text-[#BFD2FF]/80">
                 Great Marketing Creates{' '}
-                <span className="font-editorial-italic font-normal text-[#F5F4F0]">Growth.</span>
+                <span className="relative inline-block font-editorial-italic text-[1.1em] font-normal text-[#E6EEFF]">
+                  Growth.
+                  <CurvedUnderline inView delay={0.2} />
+                </span>
               </span>
             </h2>
 

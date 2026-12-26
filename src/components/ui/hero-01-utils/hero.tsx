@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowUpRight, Star } from 'lucide-react';
+import { CurvedUnderline } from '@/components/ui/curved-underline';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 export interface AvatarList {
@@ -38,26 +39,27 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
       ref={sectionRef}
       className="relative flex min-h-[84vh] items-center justify-center overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-20"
     >
-      {/* Subtle dual-corner atmospheric ambient depth matching reference */}
+      {/* Subtle blue atmospheric depth harmonized with KaleidoTunnel */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[520px] rounded-full bg-[#1C2A3A]/45 blur-[130px]"
+        className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[520px] rounded-full bg-[#1C38A8]/35 blur-[130px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-1/4 h-[380px] w-[460px] rounded-full bg-[#3B2618]/40 blur-[130px]"
+        className="pointer-events-none absolute -right-24 top-1/4 h-[380px] w-[460px] rounded-full bg-[#3A5BFF]/25 blur-[130px]"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1060px] flex-col items-center px-5 text-center sm:px-8 [text-shadow:0_2px_28px_rgba(4,8,45,0.5)]">
         <h1
           data-hero01-reveal
-          className="font-display text-[clamp(3rem,7.4vw,6rem)] font-bold leading-[0.98] tracking-[-0.04em] text-white"
+          className="font-display text-[clamp(3rem,7.4vw,6rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-white"
         >
           Making bold brands
           <br />
           impossible to{' '}
-          <span className="font-editorial-italic text-[1.15em] font-normal tracking-[-0.01em] text-white">
+          <span className="relative inline-block font-editorial-italic text-[1.14em] font-normal tracking-[-0.01em] text-[#E6EEFF]">
             ignore
+            <CurvedUnderline delay={0.5} />
           </span>
         </h1>
 
