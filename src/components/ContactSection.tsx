@@ -134,7 +134,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
                 inquiry directly in WhatsApp so we can respond fast.
               </p>
 
-              <div className="mt-8 flex items-start gap-3 border border-white/15 bg-[#070C30]/80 p-4 text-xs leading-[1.55] text-[#F5F4F0]/90 backdrop-blur-xs">
+              <div className="mt-8 flex items-start gap-3 border border-white/15 bg-[#070C30]/88 md:bg-[#070C30]/80 p-4 text-xs leading-[1.55] text-[#F5F4F0]/90 md:backdrop-blur-xs">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6338]" aria-hidden="true" />
                 <div>
                   <span className="font-semibold">Direct WhatsApp Routing:</span> Inquiries send
@@ -201,7 +201,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
           </div>
 
           <div className="lg:col-span-7">
-            <div className="border border-white/15 bg-[#070C30]/80 p-6 sm:p-10 backdrop-blur-sm">
+            <div className="border border-white/15 bg-[#070C30]/88 md:bg-[#070C30]/80 p-6 sm:p-10 md:backdrop-blur-sm">
               {submittedUrl ? (
                 <div className="py-8" role="status">
                   <div className="flex items-center gap-3 text-[#F5F4F0]">

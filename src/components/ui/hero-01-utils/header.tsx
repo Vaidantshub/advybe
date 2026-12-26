@@ -49,7 +49,7 @@ export default function Header({ navigationData }: HeaderProps) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#070B2A]/85 backdrop-blur-md border-b border-white/[0.1] py-3.5'
+          ? 'bg-[#070B2A]/92 md:bg-[#070B2A]/85 md:backdrop-blur-md border-b border-white/[0.1] py-3.5'
           : 'bg-transparent py-5'
       }`}
     >
@@ -66,7 +66,7 @@ export default function Header({ navigationData }: HeaderProps) {
         {/* Centered Dark Pill Nav matching screenshot */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1 rounded-full border border-white/15 bg-[#080D34]/80 p-1.5 backdrop-blur-md"
+          className="hidden lg:flex items-center gap-1 rounded-full border border-white/15 bg-[#080D34]/80 p-1.5 lg:backdrop-blur-md"
         >
           {navigationData.map((item) => {
             const isActive = activeTitle === item.title;

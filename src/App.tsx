@@ -1,9 +1,8 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import AgencyHeroSection from './components/AgencyHeroSection';
 import { KaleidoTunnel } from './components/ui/kaleido-tunnel';
 import { LayeredText } from './components/ui/layered-text';
 
-// Code-split below-the-fold sections (including cobe WebGL globe & receipt printer) for fast mobile first paint
 const MediaShowcaseSection = lazy(() =>
   import('./components/MediaShowcaseSection').then((m) => ({ default: m.MediaShowcaseSection }))
 );
@@ -38,6 +37,47 @@ const Footer = lazy(() =>
   import('./components/Footer').then((m) => ({ default: m.Footer }))
 );
 
+function DeferredSection({
+  children,
+  minHeight = 220,
+}: {
+  children: ReactNode;
+  minHeight?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [mount, setMount] = useState(false);
+
+  useEffect(() => {
+    if (mount) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setMount(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setMount(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [mount]);
+
+  return (
+    <div ref={ref} style={mount ? undefined : { minHeight }}>
+      {mount ? (
+        <Suspense fallback={<div style={{ minHeight }} aria-hidden="true" />}>
+          {children}
+        </Suspense>
+      ) : null}
+    </div>
+  );
+}
+
 const ADVYBE_LAYERED_LINES = [
   { top: '\u00A0', bottom: 'ATTENTION' },
   { top: 'ATTENTION', bottom: 'STRATEGY' },
@@ -53,7 +93,7 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#09103D] text-[#F5F4F0] overflow-x-clip">
-      {/* Full-viewport vivid blue KaleidoTunnel background (auto-scales shader quality for low-end/mobile) */}
+      {/* Full-viewport vivid blue KaleidoTunnel background (sharp 1-sample mode on mobile, 8-sample on desktop) */}
       <div className="pointer-events-none fixed inset-0 z-0">
         <KaleidoTunnel
           fullBackground
@@ -64,7 +104,7 @@ export function App() {
           className="h-full w-full"
         />
         <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,14,62,0.38)_0%,rgba(6,10,44,0.68)_100%)]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,14,62,0.34)_0%,rgba(6,10,44,0.62)_100%)]"
           aria-hidden="true"
         />
       </div>
@@ -83,15 +123,24 @@ export function App() {
             <LayeredText lines={ADVYBE_LAYERED_LINES} />
           </section>
 
-          <Suspense fallback={<div className="min-h-[240px]" aria-hidden="true" />}>
+          <DeferredSection minHeight={440}>
             <MediaShowcaseSection />
+          </DeferredSection>
+
+          <Suspense fallback={<div className="min-h-[240px]" aria-hidden="true" />}>
             <StatementSection />
             <ServicesSection onSelectServiceForContact={setSelectedService} />
             <PricingSection />
             <WorkSection />
             <WhySection />
             <ProcessSection />
+          </Suspense>
+
+          <DeferredSection minHeight={520}>
             <StandardsSection />
+          </DeferredSection>
+
+          <Suspense fallback={<div className="min-h-[240px]" aria-hidden="true" />}>
             <CtaSection />
             <ContactSection preselectedService={selectedService} />
           </Suspense>

@@ -261,7 +261,7 @@ export function TiltedGridHero({
                     loop
                     muted
                     playsInline
-                    preload="metadata"
+                    preload={inView ? 'metadata' : 'none'}
                     className="size-full object-cover"
                   />
                   <span

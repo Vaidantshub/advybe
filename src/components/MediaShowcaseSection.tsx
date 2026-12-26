@@ -100,7 +100,7 @@ export const MediaShowcaseSection = () => {
             aria-modal="true"
             aria-label={selected.alt ?? 'Showcase media'}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#04071A]/85 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#04071A]/92 md:bg-[#04071A]/85 p-4 md:backdrop-blur-md"
           >
             <motion.div
               initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}

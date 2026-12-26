@@ -92,7 +92,7 @@ export const ProcessSection: React.FC = () => {
             initial={reducedMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 grid grid-cols-12 items-center gap-8 border border-white/15 bg-[#070C30]/80 p-8 backdrop-blur-xs"
+            className="mt-8 grid grid-cols-12 items-center gap-8 border border-white/15 bg-[#070C30]/88 md:bg-[#070C30]/80 p-8 md:backdrop-blur-xs"
           >
             <div className="col-span-3 border-r border-white/12 pr-6">
               <span className="text-xs uppercase tracking-[0.12em] text-[#9A9B9F]">

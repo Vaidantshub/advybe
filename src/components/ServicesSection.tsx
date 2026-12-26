@@ -77,7 +77,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Service List (Left 7 cols) */}
-          <div className="lg:col-span-7 border-t border-white/15 bg-[#070B2A]/65 backdrop-blur-xs">
+          <div className="lg:col-span-7 border-t border-white/15 bg-[#070B2A]/82 md:bg-[#070B2A]/65 md:backdrop-blur-xs">
             {SERVICES.map((service, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -170,7 +170,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
           {/* Sticky Architectural Discipline Detail Card (Right 5 cols) */}
           <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28 border border-white/15 bg-[#080E36]/80 p-6 sm:p-8 backdrop-blur-sm">
+            <div className="lg:sticky lg:top-28 border border-white/15 bg-[#080E36]/88 md:bg-[#080E36]/80 p-6 sm:p-8 md:backdrop-blur-sm">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <span className="font-display text-xs font-medium uppercase tracking-[0.12em] text-[#9A9B9F]">
                   {activeService.disciplineTag}

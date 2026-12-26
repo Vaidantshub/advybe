@@ -89,7 +89,7 @@ export const WorkSection: React.FC = () => {
                 aria-label={`View concept project: ${project.title}`}
               >
                 <ConceptMockup project={project} />
-                <span className="absolute left-4 top-4 rounded-full bg-[#080E38]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#BFD2FF] border border-white/20 backdrop-blur-xs">
+                <span className="absolute left-4 top-4 rounded-full bg-[#080E38]/92 md:bg-[#080E38]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#BFD2FF] border border-white/20 md:backdrop-blur-xs">
                   {project.conceptLabel}
                 </span>
               </button>
@@ -145,7 +145,7 @@ export const WorkSection: React.FC = () => {
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 sm:p-6 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/88 md:bg-black/80 p-4 sm:p-6 md:backdrop-blur-xs"
             role="dialog"
             aria-modal="true"
             aria-labelledby="concept-modal-title"

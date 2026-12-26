@@ -35,7 +35,7 @@ export const WhySection: React.FC = () => {
       id="about"
       ref={sectionRef}
       aria-labelledby="why-heading"
-      className="hairline-t bg-[#070B2A]/60 py-20 sm:py-28 lg:py-32 backdrop-blur-xs"
+      className="hairline-t bg-[#070B2A]/78 md:bg-[#070B2A]/60 py-20 sm:py-28 lg:py-32 md:backdrop-blur-xs"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">

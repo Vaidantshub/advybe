@@ -34,7 +34,7 @@ export const CtaSection: React.FC = () => {
     <section
       ref={sectionRef}
       aria-labelledby="cta-heading"
-      className="hairline-t relative overflow-hidden bg-[#060A28]/70 py-24 sm:py-32 lg:py-40 text-[#F5F4F0] backdrop-blur-xs"
+      className="hairline-t relative overflow-hidden bg-[#060A28]/82 md:bg-[#060A28]/70 py-24 sm:py-32 lg:py-40 text-[#F5F4F0] md:backdrop-blur-xs"
     >
       <div
         aria-hidden="true"

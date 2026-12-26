@@ -219,9 +219,10 @@ export function KaleidoTunnel({
       (navigator.hardwareConcurrency || 8) <= 4 ||
       ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
     const vs = shader(g.VERTEX_SHADER, VERTEX);
+    // Mobile/low-end uses 1 crisp sample (no smear) at higher pixel resolution so the tunnel stays razor-sharp AND fast.
     const fs = shader(
       g.FRAGMENT_SHADER,
-      makeFragment(isLowEnd ? 3 : 8, isLowEnd ? 22 : 36)
+      makeFragment(isLowEnd ? 1 : 8, isLowEnd ? 18 : 36)
     );
     const program = g.createProgram()!;
     g.attachShader(program, vs);
@@ -245,10 +246,10 @@ export function KaleidoTunnel({
       ])
     );
 
-    let quality = isLowEnd ? 0.42 : 0.66;
-    const maxScaleDpr = isLowEnd ? 1.0 : 1.5;
-    const minQuality = isLowEnd ? 0.28 : 0.36;
-    const maxQuality = isLowEnd ? 0.5 : 0.66;
+    let quality = isLowEnd ? 0.85 : 0.66;
+    const maxScaleDpr = isLowEnd ? 1.5 : 1.5;
+    const minQuality = isLowEnd ? 0.62 : 0.36;
+    const maxQuality = isLowEnd ? 1.0 : 0.66;
     const resize = () => {
       const b = host.getBoundingClientRect();
       const scale = Math.min(window.devicePixelRatio || 1, maxScaleDpr) * quality;
@@ -380,9 +381,9 @@ export function KaleidoTunnel({
       g.uniform1f(u.u_seed, ((cam.seg % 1024) + 1024) % 1024);
       g.uniform1f(u.u_angle, angle);
       g.uniform1f(u.u_twist, twistRad);
-      g.uniform1f(u.u_shutter, reduced ? 0 : cam.v * SEGMENT * 0.022 * blur);
+      g.uniform1f(u.u_shutter, reduced || isLowEnd ? 0 : cam.v * SEGMENT * 0.022 * blur);
       g.uniform1f(u.u_roll, ((cam.roll + follow) % (Math.PI * 2)) + bank);
-      g.uniform1f(u.u_spin, reduced ? 0 : (cam.spin + cam.v * twistRad * 0.5) * 0.028 * blur * 3);
+      g.uniform1f(u.u_spin, reduced || isLowEnd ? 0 : (cam.spin + cam.v * twistRad * 0.5) * 0.028 * blur * 3);
       g.uniform2f(u.u_look, cam.look[0] * 0.22, -cam.look[1] * 0.14);
       g.uniform2f(u.u_cam, Math.sin(time * 0.31) * 0.18, Math.cos(time * 0.23) * 0.12);
       g.uniform3f(u.u_tint, ...hexToRgb(tint));

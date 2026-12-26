@@ -90,7 +90,7 @@ export const PricingSection = () => {
             </p>
 
             {/* Billing cycle toggle */}
-            <div className="mt-7 inline-flex rounded-full border border-white/15 bg-[#070C30]/80 p-1 backdrop-blur-xs">
+            <div className="mt-7 inline-flex rounded-full border border-white/15 bg-[#070C30]/88 md:bg-[#070C30]/80 p-1 md:backdrop-blur-xs">
               <button
                 type="button"
                 onClick={() => setQuarterly(false)}

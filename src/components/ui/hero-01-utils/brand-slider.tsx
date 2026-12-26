@@ -17,7 +17,7 @@ export default function BrandSlider({ brandList }: BrandSliderProps) {
   return (
     <div
       aria-label="Sample brand marks showcase"
-      className="border-y border-white/12 bg-[#070B2A]/60 py-7 overflow-hidden backdrop-blur-xs"
+      className="border-y border-white/12 bg-[#070B2A]/82 md:bg-[#070B2A]/60 py-7 overflow-hidden md:backdrop-blur-xs"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-display text-[11px] font-medium uppercase tracking-[0.14em] text-[#9A9B9F]">
@@ -46,6 +46,7 @@ export default function BrandSlider({ brandList }: BrandSliderProps) {
                     src={brand.lightimg || brand.image}
                     alt={`${brand.name} placeholder mark`}
                     loading="lazy"
+                    decoding="async"
                     onError={() =>
                       setFailedLogos((prev) => ({ ...prev, [brand.name]: true }))
                     }

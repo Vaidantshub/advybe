@@ -298,7 +298,7 @@ const QuoteCard = React.memo(function QuoteCard({ item, index, tone, roomy, mode
       aria-hidden={hidden || undefined}
       inert={hidden || undefined}
       className={cx(
-        "relative col-start-1 row-start-1 m-0 flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#080F3F]/85 text-[#F5F4F0] backdrop-blur-md shadow-[0_24px_60px_rgba(4,8,40,0.45)]",
+        "relative col-start-1 row-start-1 m-0 flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#080F3F]/92 md:bg-[#080F3F]/85 text-[#F5F4F0] md:backdrop-blur-md shadow-[0_24px_60px_rgba(4,8,40,0.45)]",
         roomy ? "p-6" : "px-4 py-3.5",
         mode === "sizer" && "invisible",
         mode === "leaving" && "pointer-events-none",

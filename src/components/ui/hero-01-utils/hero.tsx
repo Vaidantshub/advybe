@@ -103,6 +103,7 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
                     src={avatar.image}
                     alt={`AdVybe creative team member ${idx + 1}`}
                     loading="eager"
+                    decoding="async"
                     onError={() =>
                       setFailedAvatars((prev) => ({ ...prev, [idx]: true }))
                     }

@@ -150,7 +150,7 @@ export const StandardsSection: React.FC = () => {
       </div>
 
       {/* Interactive Global Reviews Showcase (themed over AdVybe blue tunnel) */}
-      <div className="border-t border-white/12 bg-[#070B2A]/35 backdrop-blur-xs">
+      <div className="border-t border-white/12 bg-[#070B2A]/68 md:bg-[#070B2A]/35 md:backdrop-blur-xs">
         <TestimonialGlobe
           items={SAMPLE_REVIEW_ENTRIES}
           eyebrow="Customer Reviews · Interactive Preview"
