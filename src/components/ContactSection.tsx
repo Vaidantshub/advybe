@@ -1,11 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, ArrowUpRight, CheckCircle2, Info } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, CheckCircle2, Info, MessageCircle } from 'lucide-react';
 import { SERVICES } from '../data/advybeData';
 import {
   validateContactForm,
   type ContactFormErrors as FormErrors,
   type ContactFormState as FormState,
 } from '../utils/contactValidation';
+
+const WHATSAPP_NUMBER = '919899298398';
+const WHATSAPP_DISPLAY = '+91 98992 98398';
+
+function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 interface ContactSectionProps {
   preselectedService: string;
@@ -19,11 +26,16 @@ const BUDGET_OPTIONS = [
   'Ongoing Retainer',
 ];
 
-const PLACEHOLDER_CHANNELS = [
-  { label: 'Business Email (Placeholder)', value: 'hello@advybe.example' },
-  { label: 'Instagram (Placeholder)', value: '@advybe.studio (link pending)' },
-  { label: 'LinkedIn (Placeholder)', value: 'linkedin.com/company/advybe (link pending)' },
-  { label: 'WhatsApp (Placeholder)', value: '+1 (000) 000-0000 (placeholder)' },
+const DIRECT_CHANNELS = [
+  {
+    label: 'WhatsApp (Direct Inquiry)',
+    value: WHATSAPP_DISPLAY,
+    href: buildWhatsAppUrl('Hi AdVybe! I would like to discuss a project.'),
+    live: true,
+  },
+  { label: 'Business Email (Placeholder)', value: 'hello@advybe.example', live: false },
+  { label: 'Instagram (Placeholder)', value: '@advybe.studio (link pending)', live: false },
+  { label: 'LinkedIn (Placeholder)', value: 'linkedin.com/company/advybe (link pending)', live: false },
 ];
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedService }) => {
@@ -37,7 +49,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
     description: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [demoSubmitted, setDemoSubmitted] = useState(false);
+  const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
   const [channelNotice, setChannelNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -51,7 +63,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
-    if (demoSubmitted) setDemoSubmitted(false);
+    if (submittedUrl) setSubmittedUrl(null);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -59,10 +71,26 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
     const nextErrors = validateContactForm(form);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
-    setDemoSubmitted(true);
+
+    const text = [
+      'Hi AdVybe! New Project Inquiry:',
+      `• Name: ${form.fullName.trim()}`,
+      `• Business: ${form.businessName.trim()}`,
+      `• Email: ${form.email.trim()}`,
+      form.phone.trim() ? `• Phone: ${form.phone.trim()}` : null,
+      `• Service: ${form.service}`,
+      `• Budget: ${form.budget}`,
+      `• Project: ${form.description.trim()}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const url = buildWhatsAppUrl(text);
+    setSubmittedUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const handleResetDemo = () => {
+  const handleReset = () => {
     setForm({
       fullName: '',
       businessName: '',
@@ -73,7 +101,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
       description: '',
     });
     setErrors({});
-    setDemoSubmitted(false);
+    setSubmittedUrl(null);
   };
 
   const inputBase =
@@ -89,61 +117,83 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5 flex flex-col justify-between gap-10">
             <div>
-              <p className="font-display text-xs font-medium uppercase tracking-[0.14em] text-[#9A9B9F]">
+              <p className="font-display text-xs font-medium uppercase tracking-[0.14em] text-[#BFD2FF]">
                 Project Inquiry
               </p>
               <h2
                 id="contact-heading"
-                className="mt-3 font-display text-[clamp(2rem,4vw,3.3rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#F5F4F0]"
+                className="mt-3 font-display text-[clamp(2rem,4vw,3.3rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white"
               >
                 Tell Us About What{' '}
-                <span className="font-editorial-italic font-normal">You&apos;re Building.</span>
+                <span className="font-editorial-italic font-normal text-[#BFD2FF]">
+                  You&apos;re Building.
+                </span>
               </h2>
-              <p className="mt-5 max-w-[42ch] text-base leading-[1.6] text-[#9A9B9F]">
-                Share your goals, timeline, and scope below. Every inquiry receives a thoughtful
-                strategic review rather than a templated pitch deck.
+              <p className="mt-5 max-w-[42ch] text-base leading-[1.6] text-[#DCE4FF]/80">
+                Share your goals, timeline, and scope below. Submitting opens your pre-filled
+                inquiry directly in WhatsApp so we can respond fast.
               </p>
 
               <div className="mt-8 flex items-start gap-3 border border-white/15 bg-[#070C30]/80 p-4 text-xs leading-[1.55] text-[#F5F4F0]/90 backdrop-blur-xs">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6338]" aria-hidden="true" />
                 <div>
-                  <span className="font-semibold">Frontend Demo Notice:</span> This inquiry form
-                  validates all inputs client-side, but no backend endpoint is connected yet—no
-                  data is transmitted or stored.
+                  <span className="font-semibold">Direct WhatsApp Routing:</span> Inquiries send
+                  directly to <span className="font-semibold text-white">{WHATSAPP_DISPLAY}</span>{' '}
+                  via WhatsApp (no server database stores your form details).
                 </div>
               </div>
             </div>
 
             <div className="border-t border-white/12 pt-8">
-              <p className="font-display text-xs font-medium uppercase tracking-[0.14em] text-[#9A9B9F]">
-                Direct Channels (Placeholders)
+              <p className="font-display text-xs font-medium uppercase tracking-[0.14em] text-[#BFD2FF]/75">
+                Direct Channels
               </p>
               <div className="mt-4 divide-y divide-white/10 border-b border-white/10">
-                {PLACEHOLDER_CHANNELS.map((ch) => (
-                  <button
-                    key={ch.label}
-                    type="button"
-                    onClick={() =>
-                      setChannelNotice(
-                        `${ch.label}: "${ch.value}" is a placeholder until live agency handles are connected.`
-                      )
-                    }
-                    className="flex w-full items-center justify-between py-3.5 text-left transition-colors hover:text-[#FF6338] cursor-pointer"
-                  >
-                    <div>
-                      <span className="block text-[11px] uppercase tracking-[0.1em] text-[#9A9B9F]">
-                        {ch.label}
-                      </span>
-                      <span className="mt-0.5 block font-display text-sm font-medium text-[#F5F4F0]">
-                        {ch.value}
-                      </span>
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9A9B9F]" aria-hidden="true" />
-                  </button>
-                ))}
+                {DIRECT_CHANNELS.map((ch) =>
+                  ch.live && ch.href ? (
+                    <a
+                      key={ch.label}
+                      href={ch.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex w-full items-center justify-between py-3.5 text-left transition-colors hover:text-[#FF6338]"
+                    >
+                      <div>
+                        <span className="block text-[11px] uppercase tracking-[0.1em] text-[#BFD2FF]">
+                          {ch.label}
+                        </span>
+                        <span className="mt-0.5 block font-display text-sm font-semibold text-white">
+                          {ch.value}
+                        </span>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#FF6338]" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <button
+                      key={ch.label}
+                      type="button"
+                      onClick={() =>
+                        setChannelNotice(
+                          `${ch.label}: "${ch.value}" is a placeholder until live agency handles are connected.`
+                        )
+                      }
+                      className="flex w-full items-center justify-between py-3.5 text-left transition-colors hover:text-[#FF6338] cursor-pointer"
+                    >
+                      <div>
+                        <span className="block text-[11px] uppercase tracking-[0.1em] text-[#9A9B9F]">
+                          {ch.label}
+                        </span>
+                        <span className="mt-0.5 block font-display text-sm font-medium text-[#F5F4F0]">
+                          {ch.value}
+                        </span>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#9A9B9F]" aria-hidden="true" />
+                    </button>
+                  )
+                )}
               </div>
               {channelNotice && (
-                <p role="status" className="mt-3 text-xs leading-[1.5] text-[#9A9B9F]">
+                <p role="status" className="mt-3 text-xs leading-[1.5] text-[#BFD2FF]/75">
                   {channelNotice}
                 </p>
               )}
@@ -152,57 +202,37 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
 
           <div className="lg:col-span-7">
             <div className="border border-white/15 bg-[#070C30]/80 p-6 sm:p-10 backdrop-blur-sm">
-              {demoSubmitted ? (
+              {submittedUrl ? (
                 <div className="py-8" role="status">
                   <div className="flex items-center gap-3 text-[#F5F4F0]">
                     <CheckCircle2 className="h-6 w-6 text-[#FF6338]" aria-hidden="true" />
                     <h3 className="font-display text-2xl font-medium tracking-[-0.02em]">
-                      Frontend Validation Passed (Demo Mode)
+                      Inquiry Ready on WhatsApp
                     </h3>
                   </div>
-                  <p className="mt-4 text-sm sm:text-base leading-[1.6] text-[#9A9B9F]">
-                    Because this site is currently running as a frontend demonstration without a
-                    backend service, your inquiry was{' '}
-                    <strong className="font-medium text-[#F5F4F0]">not submitted</strong> to a
-                    server. Below is a summary of the validated payload:
+                  <p className="mt-4 text-sm sm:text-base leading-[1.6] text-[#DCE4FF]/85">
+                    We&apos;ve opened your pre-filled inquiry in WhatsApp for{' '}
+                    <strong className="font-semibold text-white">{WHATSAPP_DISPLAY}</strong>. If
+                    your browser blocked the popup, click the button below to send it now.
                   </p>
-                  <dl className="mt-6 grid grid-cols-1 gap-3 border-y border-white/12 py-5 text-sm sm:grid-cols-2">
-                    <div>
-                      <dt className="text-xs uppercase tracking-[0.1em] text-[#9A9B9F]">Name</dt>
-                      <dd className="mt-0.5 font-medium text-[#F5F4F0]">{form.fullName}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs uppercase tracking-[0.1em] text-[#9A9B9F]">
-                        Business
-                      </dt>
-                      <dd className="mt-0.5 font-medium text-[#F5F4F0]">{form.businessName}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs uppercase tracking-[0.1em] text-[#9A9B9F]">Email</dt>
-                      <dd className="mt-0.5 font-medium text-[#F5F4F0]">{form.email}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs uppercase tracking-[0.1em] text-[#9A9B9F]">Service</dt>
-                      <dd className="mt-0.5 font-medium text-[#F5F4F0]">{form.service}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs uppercase tracking-[0.1em] text-[#9A9B9F]">Budget</dt>
-                      <dd className="mt-0.5 font-medium text-[#F5F4F0]">{form.budget}</dd>
-                    </div>
-                    {form.phone && (
-                      <div>
-                        <dt className="text-xs uppercase tracking-[0.1em] text-[#9A9B9F]">Phone</dt>
-                        <dd className="mt-0.5 font-medium text-[#F5F4F0]">{form.phone}</dd>
-                      </div>
-                    )}
-                  </dl>
-                  <button
-                    type="button"
-                    onClick={handleResetDemo}
-                    className="mt-6 rounded-full border border-white/25 px-5 py-2.5 font-display text-xs font-medium text-[#F5F4F0] hover:bg-[#F5F4F0] hover:text-[#090A0B] cursor-pointer"
-                  >
-                    Edit or Reset Form
-                  </button>
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    <a
+                      href={submittedUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2.5 rounded-full bg-[#F5F4F0] px-6 py-3 font-display text-sm font-semibold text-[#080D34] transition-colors hover:bg-[#FF6338]"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>Open WhatsApp ({WHATSAPP_DISPLAY})</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="rounded-full border border-white/25 px-5 py-3 font-display text-xs font-medium text-[#F5F4F0] hover:bg-[#F5F4F0] hover:text-[#080D34] cursor-pointer"
+                    >
+                      Edit or Reset Form
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
@@ -292,14 +322,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
                         htmlFor="phone"
                         className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-[#F5F4F0]"
                       >
-                        Phone Number <span className="text-[#9A9B9F] font-normal">(Optional)</span>
+                        Phone Number <span className="text-[#BFD2FF]/70 font-normal">(Optional)</span>
                       </label>
                       <input
                         id="phone"
                         name="phone"
                         type="tel"
                         autoComplete="tel"
-                        placeholder="+1 (555) 234-5678"
+                        placeholder="+91 98765 43210"
                         value={form.phone}
                         onChange={(e) => handleChange('phone', e.target.value)}
                         aria-invalid={Boolean(errors.phone)}
@@ -405,15 +435,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
                   </div>
 
                   <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="text-xs text-[#9A9B9F]">
-                      Demo form — validates locally without external submission.
+                    <span className="text-xs text-[#BFD2FF]/75">
+                      Opens WhatsApp directly to {WHATSAPP_DISPLAY}.
                     </span>
                     <button
                       type="submit"
-                      className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#F5F4F0] pl-6 pr-1.5 py-1.5 font-display text-sm font-semibold text-[#090A0B] transition-colors hover:bg-[#FF6338] cursor-pointer"
+                      className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#F5F4F0] pl-6 pr-1.5 py-1.5 font-display text-sm font-semibold text-[#080D34] transition-colors hover:bg-[#FF6338] cursor-pointer"
                     >
-                      <span>Send Project Inquiry</span>
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#090A0B] text-[#F5F4F0] transition-transform duration-200 group-hover:rotate-45">
+                      <span>Send Inquiry on WhatsApp</span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#080D34] text-[#F5F4F0] transition-transform duration-200 group-hover:rotate-45">
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </button>

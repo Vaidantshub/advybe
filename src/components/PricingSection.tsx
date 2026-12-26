@@ -157,7 +157,11 @@ export const PricingSection = () => {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                href="#contact"
+                href={`https://wa.me/919899298398?text=${encodeURIComponent(
+                  `Hi AdVybe! I'd like a custom proposal for ${plan.name} (${quarterly ? 'Quarterly -10%' : 'Monthly'}).`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 rounded-full bg-[#F5F4F0] pl-6 pr-1.5 py-1.5 font-display text-sm font-semibold text-[#080D34] transition-colors hover:bg-[#FF6338]"
               >
                 <span>Request Custom Proposal</span>

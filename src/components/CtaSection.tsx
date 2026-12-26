@@ -63,15 +63,23 @@ export const CtaSection: React.FC = () => {
           >
             Have a brand, product or idea worth growing? Let&apos;s build something meaningful.
           </p>
-          <div data-cta-reveal className="mt-10">
+          <div data-cta-reveal className="mt-10 flex flex-wrap items-center gap-4">
             <a
-              href="#contact"
-              className="group inline-flex items-center gap-4 rounded-full bg-[#F5F4F0] pl-6 pr-1.5 py-1.5 font-display text-sm font-semibold text-[#090A0B] transition-colors duration-200 hover:bg-[#FF6338]"
+              href="https://wa.me/919899298398?text=Hi%20AdVybe!%20I%20want%20to%20start%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-4 rounded-full bg-[#F5F4F0] pl-6 pr-1.5 py-1.5 font-display text-sm font-semibold text-[#080D34] transition-colors duration-200 hover:bg-[#FF6338]"
             >
               <span>Start a Conversation</span>
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#090A0B] text-[#F5F4F0] transition-transform duration-200 group-hover:rotate-45">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#080D34] text-[#F5F4F0] transition-transform duration-200 group-hover:rotate-45">
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 font-display text-sm font-medium text-[#F5F4F0] transition-colors hover:border-white hover:bg-white/10"
+            >
+              <span>Fill Inquiry Form</span>
             </a>
           </div>
         </div>

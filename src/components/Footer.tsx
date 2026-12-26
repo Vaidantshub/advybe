@@ -74,7 +74,16 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>Instagram — @advybe.studio</li>
                 <li>LinkedIn — /company/advybe</li>
-                <li>WhatsApp — Placeholder</li>
+                <li>
+                  <a
+                    href="https://wa.me/919899298398?text=Hi%20AdVybe!%20I%20would%20like%20to%20discuss%20a%20project."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#FF6338] transition-colors"
+                  >
+                    WhatsApp — +91 98992 98398
+                  </a>
+                </li>
               </ul>
             </div>
           </div>

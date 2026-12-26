@@ -7,6 +7,15 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const SERVICE_IMAGES: Record<string, string> = {
+  'digital-marketing': '/work/atelier-monolith.jpg',
+  'social-media-growth': '/work/kinetic-archive.jpg',
+  'ugc-video-ads': '/services/video-studio.jpg',
+  'website-development': '/services/web-dev.jpg',
+  'performance-marketing': '/work/valence-acoustics.jpg',
+  'creative-branding': '/work/solis-botanicals.jpg',
+};
+
 interface ServicesSectionProps {
   onSelectServiceForContact: (serviceTitle: string) => void;
 }
@@ -171,15 +180,25 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 </span>
               </div>
 
-              <div className="my-8 flex flex-col justify-between min-h-[210px] border border-white/10 bg-[#090A0B] p-6">
-                <span className="font-display text-6xl font-semibold tracking-[-0.04em] text-white/10">
+              <div className="relative my-7 flex min-h-[250px] flex-col justify-between overflow-hidden rounded-xl border border-white/15 bg-[#080E36] p-6">
+                <img
+                  key={activeService.id}
+                  src={SERVICE_IMAGES[activeService.id] ?? '/services/web-dev.jpg'}
+                  alt={activeService.title}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,10,40,0.32)_0%,rgba(6,10,40,0.65)_48%,rgba(6,10,40,0.94)_100%)]"
+                />
+                <span className="relative z-10 font-display text-5xl font-semibold tracking-[-0.04em] text-white/45">
                   {activeService.number}
                 </span>
-                <div className="mt-6">
-                  <p className="font-display text-2xl font-medium tracking-[-0.025em] text-[#F5F4F0]">
+                <div className="relative z-10 mt-8">
+                  <p className="font-display text-2xl font-semibold tracking-[-0.025em] text-white">
                     {activeService.title}
                   </p>
-                  <p className="mt-2 text-sm leading-[1.6] text-[#9A9B9F]">
+                  <p className="mt-2 text-sm leading-[1.6] text-[#DCE4FF]/90">
                     {activeService.description}
                   </p>
                 </div>
@@ -202,12 +221,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 </ul>
 
                 <a
-                  href="#contact"
-                  onClick={() => onSelectServiceForContact(activeService.title)}
-                  className="group mt-6 inline-flex w-full items-center justify-between rounded-full bg-[#F5F4F0] pl-6 pr-2 py-2 font-display text-sm font-semibold text-[#090A0B] transition-colors hover:bg-[#FF6338]"
+                  href={`https://wa.me/919899298398?text=${encodeURIComponent(
+                    `Hi AdVybe! I would like to inquire about ${activeService.title}.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-6 inline-flex w-full items-center justify-between rounded-full bg-[#F5F4F0] pl-6 pr-2 py-2 font-display text-sm font-semibold text-[#080D34] transition-colors hover:bg-[#FF6338]"
                 >
                   <span>Inquire About {activeService.title}</span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#090A0B] text-[#F5F4F0]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#080D34] text-[#F5F4F0]">
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </a>

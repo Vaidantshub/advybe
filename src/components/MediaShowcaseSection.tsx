@@ -5,10 +5,8 @@ import {
   TiltedGridHero,
   type TiltedGridItem,
 } from '@/components/ui/tilted-grid-hero';
-import { CurvedUnderline } from '@/components/ui/curved-underline';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
-// Alternating real Drive videos & photos downloaded into public/showcase/
 const SHOWCASE_MEDIA: TiltedGridItem[] = [
   {
     src: '/showcase/video-1.mp4',
@@ -76,28 +74,9 @@ export const MediaShowcaseSection = () => {
 
   return (
     <section
-      aria-labelledby="reel-showcase-heading"
-      className="relative overflow-x-clip py-12 sm:py-16"
+      aria-label="Selected reels and visuals showcase"
+      className="relative overflow-x-clip py-6 sm:py-10"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 text-center mb-6">
-        <p className="font-display text-xs font-medium uppercase tracking-[0.16em] text-[#BFD2FF]">
-          Selected Reels &amp; Visuals
-        </p>
-        <h2
-          id="reel-showcase-heading"
-          className="mt-3 font-display text-[clamp(2rem,4.6vw,3.6rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-white"
-        >
-          Every frame,{' '}
-          <span className="relative inline-block font-editorial-italic text-[1.12em] font-normal tracking-[-0.01em] text-[#E6EEFF]">
-            built to hit.
-            <CurvedUnderline inView delay={0.15} />
-          </span>
-        </h2>
-        <p className="mx-auto mt-4 max-w-[46ch] text-sm text-[#DCE4FF]/80">
-          Click any photo or reel to open full view with sound.
-        </p>
-      </div>
-
       <TiltedGridHero
         images={SHOWCASE_MEDIA}
         speed={4.5}
