@@ -3,6 +3,7 @@ import AgencyHeroSection from './components/AgencyHeroSection';
 import { ContactSection } from './components/ContactSection';
 import { CtaSection } from './components/CtaSection';
 import { Footer } from './components/Footer';
+import { MediaShowcaseSection } from './components/MediaShowcaseSection';
 import { PricingSection } from './components/PricingSection';
 import { ProcessSection } from './components/ProcessSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -60,9 +61,11 @@ export function App() {
           >
             <LayeredText lines={ADVYBE_LAYERED_LINES} />
           </section>
+          <MediaShowcaseSection />
           <StatementSection />
           <ServicesSection onSelectServiceForContact={setSelectedService} />
           <PricingSection />
+          <MediaShowcaseSection />
           <WorkSection />
           <WhySection />
           <ProcessSection />
