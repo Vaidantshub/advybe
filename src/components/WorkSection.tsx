@@ -89,7 +89,7 @@ export const WorkSection: React.FC = () => {
                 aria-label={`View concept project: ${project.title}`}
               >
                 <ConceptMockup project={project} />
-                <span className="absolute left-4 top-4 bg-[#090A0B]/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F5F4F0] border border-white/15">
+                <span className="absolute left-4 top-4 rounded-full bg-[#080E38]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#BFD2FF] border border-white/20 backdrop-blur-xs">
                   {project.conceptLabel}
                 </span>
               </button>
@@ -157,7 +157,7 @@ export const WorkSection: React.FC = () => {
               exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-[780px] overflow-y-auto border border-white/15 bg-[#131416] p-6 sm:p-10 text-[#F5F4F0] shadow-2xl"
+              className="relative max-h-[90vh] w-full max-w-[780px] overflow-y-auto border border-white/15 bg-[#080E38] p-6 sm:p-10 text-[#F5F4F0] shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4 border-b border-white/12 pb-5">
                 <div>
@@ -212,8 +212,8 @@ export const WorkSection: React.FC = () => {
               </div>
 
               <div className="mt-8 flex flex-col gap-4 border-t border-white/12 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-[#9A9B9F]">
-                  Fictional concept showcase created by AdVybe to demonstrate craft and structure.
+                <p className="text-xs text-[#BFD2FF]/80">
+                  Studio concept showcase created by AdVybe to demonstrate creative direction and structure.
                 </p>
                 <a
                   href="#contact"

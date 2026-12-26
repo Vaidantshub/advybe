@@ -14,6 +14,7 @@ export interface ConceptProject {
   title: string;
   conceptLabel: string;
   industry: string;
+  imageUrl: string;
   services: string[];
   description: string;
   aspectClass: string;
@@ -119,8 +120,9 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     id: 'solis-botanicals',
     number: '01',
     title: 'Solis Botanicals',
-    conceptLabel: 'CONCEPT STUDY — FICTIONAL BRAND',
+    conceptLabel: 'CONCEPT STUDY — SKINCARE',
     industry: 'Skincare & Wellness',
+    imageUrl: '/work/solis-botanicals.jpg',
     services: ['Brand Strategy', 'Website Design & Development', 'Creative Advertising'],
     description:
       'An editorial e-commerce flagship concept built around tactile product storytelling, quiet luxury typography, and high-clarity conversion architecture.',
@@ -144,8 +146,9 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     id: 'kinetic-archive',
     number: '02',
     title: 'Kinetic Archive',
-    conceptLabel: 'CONCEPT STUDY — FICTIONAL CAMPAIGN',
+    conceptLabel: 'CONCEPT STUDY — APPAREL',
     industry: 'Performance Apparel',
+    imageUrl: '/work/kinetic-archive.jpg',
     services: ['UGC Advertisement Creation', 'Short-form Video Production', 'Social Media Marketing'],
     description:
       'A modular 9:16 paid-social creative system built to pair studio-grade product visuals with native creator-led hook variations.',
@@ -169,8 +172,9 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     id: 'valence-audio',
     number: '03',
     title: 'Valence Acoustics',
-    conceptLabel: 'CONCEPT STUDY — FICTIONAL LAUNCH',
+    conceptLabel: 'CONCEPT STUDY — HARDWARE',
     industry: 'Consumer Hardware',
+    imageUrl: '/work/valence-acoustics.jpg',
     services: ['Digital Marketing', 'Creative & Branding', 'Performance Marketing'],
     description:
       'A disciplined product-launch campaign and visual identity concept uniting precision industrial framing with full-funnel demand generation.',
@@ -194,8 +198,9 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     id: 'monolith-studio',
     number: '04',
     title: 'Atelier Monolith',
-    conceptLabel: 'CONCEPT STUDY — FICTIONAL STUDIO',
+    conceptLabel: 'CONCEPT STUDY — ARCHITECTURE',
     industry: 'Architecture & Spatial Design',
+    imageUrl: '/work/atelier-monolith.jpg',
     services: ['Website Design & Development', 'Brand Strategy'],
     description:
       'An asymmetric architectural portfolio concept highlighting spatial restraint, editorial rhythm, and high-trust inquiry pathways.',
