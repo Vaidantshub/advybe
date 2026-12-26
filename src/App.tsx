@@ -1,18 +1,42 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import AgencyHeroSection from './components/AgencyHeroSection';
-import { ContactSection } from './components/ContactSection';
-import { CtaSection } from './components/CtaSection';
-import { Footer } from './components/Footer';
-import { MediaShowcaseSection } from './components/MediaShowcaseSection';
-import { PricingSection } from './components/PricingSection';
-import { ProcessSection } from './components/ProcessSection';
-import { ServicesSection } from './components/ServicesSection';
-import { StandardsSection } from './components/StandardsSection';
-import { StatementSection } from './components/StatementSection';
-import { WhySection } from './components/WhySection';
-import { WorkSection } from './components/WorkSection';
 import { KaleidoTunnel } from './components/ui/kaleido-tunnel';
 import { LayeredText } from './components/ui/layered-text';
+
+// Code-split below-the-fold sections (including cobe WebGL globe & receipt printer) for fast mobile first paint
+const MediaShowcaseSection = lazy(() =>
+  import('./components/MediaShowcaseSection').then((m) => ({ default: m.MediaShowcaseSection }))
+);
+const StatementSection = lazy(() =>
+  import('./components/StatementSection').then((m) => ({ default: m.StatementSection }))
+);
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
+);
+const PricingSection = lazy(() =>
+  import('./components/PricingSection').then((m) => ({ default: m.PricingSection }))
+);
+const WorkSection = lazy(() =>
+  import('./components/WorkSection').then((m) => ({ default: m.WorkSection }))
+);
+const WhySection = lazy(() =>
+  import('./components/WhySection').then((m) => ({ default: m.WhySection }))
+);
+const ProcessSection = lazy(() =>
+  import('./components/ProcessSection').then((m) => ({ default: m.ProcessSection }))
+);
+const StandardsSection = lazy(() =>
+  import('./components/StandardsSection').then((m) => ({ default: m.StandardsSection }))
+);
+const CtaSection = lazy(() =>
+  import('./components/CtaSection').then((m) => ({ default: m.CtaSection }))
+);
+const ContactSection = lazy(() =>
+  import('./components/ContactSection').then((m) => ({ default: m.ContactSection }))
+);
+const Footer = lazy(() =>
+  import('./components/Footer').then((m) => ({ default: m.Footer }))
+);
 
 const ADVYBE_LAYERED_LINES = [
   { top: '\u00A0', bottom: 'ATTENTION' },
@@ -28,8 +52,8 @@ export function App() {
   const [selectedService, setSelectedService] = useState('');
 
   return (
-    <div className="relative min-h-screen bg-[#09103D] text-[#F5F4F0]">
-      {/* Full-viewport vivid blue KaleidoTunnel background */}
+    <div className="relative min-h-screen bg-[#09103D] text-[#F5F4F0] overflow-x-clip">
+      {/* Full-viewport vivid blue KaleidoTunnel background (auto-scales shader quality for low-end/mobile) */}
       <div className="pointer-events-none fixed inset-0 z-0">
         <KaleidoTunnel
           fullBackground
@@ -55,26 +79,27 @@ export function App() {
 
         <main id="main-content">
           <AgencyHeroSection />
-          <section
-            aria-label="AdVybe core focus"
-            className="overflow-x-clip"
-          >
+          <section aria-label="AdVybe core focus" className="overflow-x-clip">
             <LayeredText lines={ADVYBE_LAYERED_LINES} />
           </section>
-          <MediaShowcaseSection />
-          <StatementSection />
-          <ServicesSection onSelectServiceForContact={setSelectedService} />
-          <PricingSection />
-          <MediaShowcaseSection />
-          <WorkSection />
-          <WhySection />
-          <ProcessSection />
-          <StandardsSection />
-          <CtaSection />
-          <ContactSection preselectedService={selectedService} />
+
+          <Suspense fallback={<div className="min-h-[240px]" aria-hidden="true" />}>
+            <MediaShowcaseSection />
+            <StatementSection />
+            <ServicesSection onSelectServiceForContact={setSelectedService} />
+            <PricingSection />
+            <WorkSection />
+            <WhySection />
+            <ProcessSection />
+            <StandardsSection />
+            <CtaSection />
+            <ContactSection preselectedService={selectedService} />
+          </Suspense>
         </main>
 
-        <Footer />
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
-const SLICES = 16;
 const CAMERA = 1.6;
 const MAX_WIDTH = 55;
 
@@ -46,7 +45,6 @@ export type TiltedGridItem = {
   poster?: string;
 };
 
-// Keep backwards compatibility with original prop type name
 export type TiltedGridImage = TiltedGridItem;
 
 export type TiltedGridHeroProps = {
@@ -66,11 +64,11 @@ export type TiltedGridHeroProps = {
 export function TiltedGridHero({
   images,
   speed = 4,
-  tileHeight = 32,
-  aspectRatio = 4 / 5,
-  gap = 8,
-  axis = 54,
-  curve = 72,
+  tileHeight = 26,
+  aspectRatio = 16 / 9,
+  gap = 6,
+  axis = 56,
+  curve = 80,
   fade = 12,
   onItemClick,
   children,
@@ -87,6 +85,21 @@ export function TiltedGridHero({
     null
   );
   const [shown, setShown] = React.useState<Record<number, number>>({});
+  const [inView, setInView] = React.useState(true);
+  const [isMobile, setIsMobile] = React.useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  // Halve DOM facets on narrow/mobile devices for 2x smoother compositing
+  const slices = isMobile ? 8 : 16;
+
+  React.useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   React.useEffect(() => {
     const el = ref.current;
@@ -106,15 +119,38 @@ export function TiltedGridHero({
     return () => ro.disconnect();
   }, [tileHeight, aspectRatio, gap, bend]);
 
-  // Preload image items only (never preload 16× decoders for videos)
+  // Pause video decoders & CSS orbit while scrolled off-screen
   React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const visible = entry?.isIntersecting ?? true;
+        setInView(visible);
+        el.querySelectorAll('video').forEach((vid) => {
+          if (visible) vid.play().catch(() => {});
+          else vid.pause();
+        });
+      },
+      { rootMargin: '120px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Preload image items only on desktop/non-Save-Data connections
+  React.useEffect(() => {
+    const saveData = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection?.saveData;
+    if (isMobile || saveData) return;
     for (const item of images) {
       if (item.type !== 'video') {
         const img = new Image();
         img.src = item.src;
       }
     }
-  }, [images]);
+  }, [images, isMobile]);
 
   const { columns, sweep, unit, limit } =
     layout ?? measure(1200, 560, tileHeight, aspectRatio, gap, bend);
@@ -137,7 +173,7 @@ export function TiltedGridHero({
     `${hide + 0.001}%,${100 - hide - 0.001}%{visibility:visible}}` +
     `@media(prefers-reduced-motion:reduce){.${tile}{animation-play-state:paused}}`;
 
-  const share = aspectRatio / SLICES;
+  const share = aspectRatio / slices;
   const duration = columns * speed;
   const mask = `linear-gradient(90deg,transparent,#000 ${fade}%,#000 ${
     100 - fade
@@ -205,6 +241,7 @@ export function TiltedGridHero({
                 height: u(1),
                 transformStyle: 'preserve-3d',
                 animation: `${orbit} ${duration}s linear ${-t * speed}s infinite`,
+                animationPlayState: inView ? 'running' : 'paused',
               }}
               onAnimationIteration={(e) => {
                 const lap = Math.round(e.elapsedTime / duration);
@@ -215,13 +252,12 @@ export function TiltedGridHero({
               }}
             >
               {isVideo && item ? (
-                // Single <video> element per tile so GPU only decodes 1 stream per visible card
-                <div className="relative size-full overflow-hidden rounded-xl border border-white/20 bg-[#0B1245] shadow-[0_18px_48px_rgba(4,8,40,0.45)]">
+                <div className="relative size-full overflow-hidden rounded-xl border border-white/20 bg-[#0B1245] shadow-[0_14px_36px_rgba(4,8,40,0.4)]">
                   <video
                     key={item.src}
                     src={item.src}
                     poster={item.poster}
-                    autoPlay
+                    autoPlay={inView}
                     loop
                     muted
                     playsInline
@@ -230,24 +266,24 @@ export function TiltedGridHero({
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute right-2.5 top-2.5 rounded-full bg-[#080E38]/75 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#BFD2FF] backdrop-blur-xs"
+                    className="absolute right-2.5 top-2.5 rounded-full bg-[#080E38]/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#BFD2FF]"
                   >
                     Reel
                   </span>
                 </div>
               ) : (
-                Array.from({ length: SLICES }, (_, k) => (
+                Array.from({ length: slices }, (_, k) => (
                   <div
                     key={k}
                     className={cn(
                       'absolute top-0 overflow-hidden bg-[#0B1245]',
                       k === 0 && 'rounded-l-xl',
-                      k === SLICES - 1 && 'rounded-r-xl'
+                      k === slices - 1 && 'rounded-r-xl'
                     )}
                     style={{
                       left: u((aspectRatio - share) / 2),
                       width:
-                        k === SLICES - 1 ? u(share) : `calc(${u(share)} + 1px)`,
+                        k === slices - 1 ? u(share) : `calc(${u(share)} + 1px)`,
                       height: u(1),
                       transform: turn(
                         (aspectRatio / 2 - (k + 0.5) * share) * unit
@@ -258,6 +294,8 @@ export function TiltedGridHero({
                       <img
                         src={item.src}
                         alt={k === 0 ? (item.alt ?? '') : ''}
+                        loading="lazy"
+                        decoding="async"
                         draggable={false}
                         className="absolute top-0 max-w-none object-cover"
                         style={{

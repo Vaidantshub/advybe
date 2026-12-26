@@ -37,23 +37,29 @@ export function LayeredText({
 }: LayeredTextProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
-  const [isMobile, setIsMobile] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 768 : false
-  );
+  const [tier, setTier] = useState<'tiny' | 'mobile' | 'desktop'>(() => {
+    if (typeof window === 'undefined') return 'desktop';
+    if (window.innerWidth < 430) return 'tiny';
+    return window.innerWidth < 768 ? 'mobile' : 'desktop';
+  });
   const [toggled, setToggled] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    const sync = () => setIsMobile(mq.matches);
+    const sync = () => {
+      if (window.innerWidth < 430) setTier('tiny');
+      else if (window.innerWidth < 768) setTier('mobile');
+      else setTier('desktop');
+    };
     sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
+    window.addEventListener('resize', sync, { passive: true });
+    return () => window.removeEventListener('resize', sync);
   }, []);
 
-  const activeFontSize = isMobile ? fontSizeMd : fontSize;
-  const activeLineHeight = isMobile ? lineHeightMd : lineHeight;
-  const baseOffset = isMobile ? 16 : 35;
+  const isMobile = tier !== 'desktop';
+  const activeFontSize = tier === 'tiny' ? '21px' : tier === 'mobile' ? fontSizeMd : fontSize;
+  const activeLineHeight = tier === 'tiny' ? 23 : tier === 'mobile' ? lineHeightMd : lineHeight;
+  const baseOffset = tier === 'tiny' ? 9 : tier === 'mobile' ? 15 : 35;
   const centerIndex = Math.floor(lines.length / 2);
 
   useEffect(() => {

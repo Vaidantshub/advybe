@@ -800,17 +800,19 @@ export function TestimonialGlobe({
     host.appendChild(canvas);
 
     const s = live.current;
+    const isCompact =
+      window.innerWidth < 768 || (navigator.hardwareConcurrency || 8) <= 4;
     let globe: Globe | null = null;
     try {
       globe = createGlobe(canvas, {
-        devicePixelRatio: dpr,
+        devicePixelRatio: isCompact ? 1 : dpr,
         width: s.size,
         height: s.size,
         phi: s.phi,
         theta: s.theta,
         dark: 1,
         diffuse: 1.25,
-        mapSamples: 16000,
+        mapSamples: isCompact ? 8000 : 16000,
         mapBrightness: 6.5,
         baseColor: [0.16, 0.24, 0.62],
         markerColor: [1, 1, 1],

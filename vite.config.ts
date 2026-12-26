@@ -25,6 +25,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           motion: ['framer-motion', 'gsap'],
+          globe: ['cobe'],
         },
       },
     },

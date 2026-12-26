@@ -52,7 +52,7 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
       <div className="relative z-10 mx-auto flex w-full max-w-[1060px] flex-col items-center px-5 text-center sm:px-8 [text-shadow:0_2px_28px_rgba(4,8,45,0.5)]">
         <h1
           data-hero01-reveal
-          className="font-display text-[clamp(3rem,7.4vw,6rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-white"
+          className="font-display text-[clamp(2.25rem,7.4vw,6rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-white"
         >
           Making bold brands
           <br />

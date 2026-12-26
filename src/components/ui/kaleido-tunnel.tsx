@@ -20,7 +20,7 @@ type Props = {
 
 const SEGMENT = 2;
 
-const FRAGMENT = `#version 300 es
+const makeFragment = (samples: number, maxSteps: number) => `#version 300 es
 precision highp float;
 uniform vec2 u_res;
 uniform float u_z;       // the camera's depth in the current segment
@@ -37,7 +37,7 @@ uniform float u_time;
 out vec4 color;
 
 const float L = ${SEGMENT.toFixed(1)};
-const int SAMPLES = 8;
+const int SAMPLES = ${samples};
 
 float hash(float n) { return fract(sin(n * 12.9898 + 4.1414) * 43758.5453); }
 vec2 r2(vec2 p, float a) { float c = cos(a), s = sin(a); return vec2(p.x * c - p.y * s, p.x * s + p.y * c); }
@@ -124,7 +124,7 @@ vec3 trace(vec3 ro, vec3 rd) {
   float k = floor(ro.z / L);
   vec3 pos = ro;
   float t = 0.0;
-  for (int i = 0; i < 36; i++) {
+  for (int i = 0; i < ${maxSteps}; i++) {
     float a = u_angle + k * u_twist;
     vec2 o = r2(pos.xy, -a);
     vec2 d = r2(rd.xy, -a);
@@ -214,8 +214,15 @@ export function KaleidoTunnel({
       if (!g.getShaderParameter(s, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(s));
       return s;
     };
+    const isLowEnd =
+      window.innerWidth < 768 ||
+      (navigator.hardwareConcurrency || 8) <= 4 ||
+      ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
     const vs = shader(g.VERTEX_SHADER, VERTEX);
-    const fs = shader(g.FRAGMENT_SHADER, FRAGMENT);
+    const fs = shader(
+      g.FRAGMENT_SHADER,
+      makeFragment(isLowEnd ? 3 : 8, isLowEnd ? 22 : 36)
+    );
     const program = g.createProgram()!;
     g.attachShader(program, vs);
     g.attachShader(program, fs);
@@ -238,10 +245,13 @@ export function KaleidoTunnel({
       ])
     );
 
-    let quality = 0.66;
+    let quality = isLowEnd ? 0.42 : 0.66;
+    const maxScaleDpr = isLowEnd ? 1.0 : 1.5;
+    const minQuality = isLowEnd ? 0.28 : 0.36;
+    const maxQuality = isLowEnd ? 0.5 : 0.66;
     const resize = () => {
       const b = host.getBoundingClientRect();
-      const scale = Math.min(window.devicePixelRatio || 1, 1.5) * quality;
+      const scale = Math.min(window.devicePixelRatio || 1, maxScaleDpr) * quality;
       cv.width = Math.max(1, Math.round(b.width * scale));
       cv.height = Math.max(1, Math.round(b.height * scale));
       g.viewport(0, 0, cv.width, cv.height);
@@ -331,7 +341,7 @@ export function KaleidoTunnel({
       slow += dt;
       if (++count === 60) {
         const avg = slow / count;
-        const next = avg > 0.024 ? Math.max(0.36, quality * 0.85) : avg < 0.0175 ? Math.min(0.66, quality * 1.08) : quality;
+        const next = avg > 0.024 ? Math.max(minQuality, quality * 0.85) : avg < 0.0175 ? Math.min(maxQuality, quality * 1.08) : quality;
         if (Math.abs(next - quality) > 0.01) {
           quality = next;
           resize();

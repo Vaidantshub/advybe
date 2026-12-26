@@ -58,6 +58,11 @@ html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+button, a {
+  touch-action: manipulation;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -78,6 +83,7 @@ body {
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .font-editorial-italic {
