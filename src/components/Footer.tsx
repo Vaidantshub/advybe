@@ -19,8 +19,9 @@ export const Footer: React.FC = () => {
                 <span className="font-editorial-italic font-normal">blend in.</span>
               </p>
               <p className="mt-3 max-w-[40ch] text-sm leading-[1.6] text-[#9A9B9F]">
-                AdVybe is a digital marketing and creative growth agency turning attention into
-                measurable commercial momentum.
+                AdVybe is a digital marketing and creative growth agency in New Delhi helping
+                ambitious brands across Delhi NCR and India grow with performance marketing, Meta
+                &amp; Google Ads, SEO, Reels editing, branding, and web development.
               </p>
             </div>
           </div>

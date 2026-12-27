@@ -30,6 +30,9 @@ const ProcessSection = lazy(() =>
 const StandardsSection = lazy(() =>
   import('./components/StandardsSection').then((m) => ({ default: m.StandardsSection }))
 );
+const DelhiSeoSection = lazy(() =>
+  import('./components/DelhiSeoSection').then((m) => ({ default: m.DelhiSeoSection }))
+);
 const CtaSection = lazy(() =>
   import('./components/CtaSection').then((m) => ({ default: m.CtaSection }))
 );
@@ -181,6 +184,7 @@ export function App() {
           </DeferredSection>
 
           <Suspense fallback={<div className="min-h-[240px]" aria-hidden="true" />}>
+            <DelhiSeoSection />
             <CtaSection />
             <ContactSection preselectedService={selectedService} />
           </Suspense>
