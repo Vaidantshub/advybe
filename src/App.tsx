@@ -21,6 +21,9 @@ const WorkSection = lazy(() =>
 const WhySection = lazy(() =>
   import('./components/WhySection').then((m) => ({ default: m.WhySection }))
 );
+const TeamSection = lazy(() =>
+  import('./components/TeamSection').then((m) => ({ default: m.TeamSection }))
+);
 const ProcessSection = lazy(() =>
   import('./components/ProcessSection').then((m) => ({ default: m.ProcessSection }))
 );
@@ -156,6 +159,7 @@ export function App() {
             <PricingSection />
             <WorkSection />
             <WhySection />
+            <TeamSection />
             <ProcessSection />
           </Suspense>
 
