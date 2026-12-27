@@ -39,7 +39,7 @@ const ContactSection = lazy(() =>
 const Footer = lazy(() =>
   import('./components/Footer').then((m) => ({ default: m.Footer }))
 );
-// Lazy-load the Three.js spider cursor only on desktop/fine-pointer devices so mobile pays 0 kB.
+// Opt-in only (OFF by default) so initial load & scrolling stay lag-free with 0 kB Three.js overhead.
 const SilkSpiderCursor = lazy(() => import('./components/ui/silk-spider-cursor'));
 
 function DeferredSection({
@@ -97,15 +97,6 @@ export function App() {
   const [selectedService, setSelectedService] = useState('');
   const [enableSpider, setEnableSpider] = useState(false);
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(pointer: fine) and (min-width: 768px)');
-    const sync = () => setEnableSpider(mq.matches);
-    sync();
-    mq.addEventListener?.('change', sync);
-    return () => mq.removeEventListener?.('change', sync);
-  }, []);
-
   return (
     <div className="relative min-h-screen bg-[#09103D] text-[#F5F4F0] overflow-x-clip">
       {enableSpider ? (
@@ -114,11 +105,33 @@ export function App() {
             silkColor="#E6EEFF"
             bounceColor="#2027f2"
             shadowColor="#040826"
-            seedWebs={3}
+            seedWebs={2}
+            maxDpr={1.5}
             zIndex={40}
           />
         </Suspense>
       ) : null}
+
+      {/* Opt-in 3D spider toggle (desktop only, off by default for zero lag) */}
+      <button
+        type="button"
+        onClick={() => setEnableSpider((prev) => !prev)}
+        aria-pressed={enableSpider}
+        title={
+          enableSpider
+            ? 'Turn off 3D spider cursor (Delete/Backspace clears webs)'
+            : 'Want the interactive 3D spider experience? Turn it on (may use extra GPU).'
+        }
+        className="fixed bottom-5 right-5 z-50 hidden md:inline-flex items-center gap-2 rounded-full border border-white/18 bg-[#080E38]/92 px-3.5 py-2 font-display text-xs font-medium text-[#E6EEFF] shadow-[0_10px_30px_rgba(3,6,28,0.5)] transition-colors hover:border-[#BFD2FF]/50 hover:bg-[#111B64] cursor-pointer"
+      >
+        <span
+          aria-hidden="true"
+          className={`h-2 w-2 rounded-full transition-colors ${
+            enableSpider ? 'bg-[#FF6338]' : 'bg-white/35'
+          }`}
+        />
+        <span>{enableSpider ? '3D Spider: On' : 'Try 3D Spider?'}</span>
+      </button>
       {/* Full-viewport vivid blue KaleidoTunnel background (sharp 1-sample mode on mobile, 8-sample on desktop) */}
       <div className="pointer-events-none fixed inset-0 z-0">
         <KaleidoTunnel

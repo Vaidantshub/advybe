@@ -39,14 +39,14 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
       ref={sectionRef}
       className="relative flex min-h-[84vh] items-center justify-center overflow-hidden pt-32 pb-16 sm:pt-36 sm:pb-20"
     >
-      {/* Subtle blue atmospheric depth harmonized with KaleidoTunnel */}
+      {/* Subtle blue atmospheric depth via fast CSS radial gradients (no GPU blur pass) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[520px] rounded-full bg-[#1C38A8]/35 blur-[130px]"
+        className="pointer-events-none absolute -left-32 bottom-0 h-[520px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(28,56,168,0.34)_0%,transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-1/4 h-[380px] w-[460px] rounded-full bg-[#3A5BFF]/25 blur-[130px]"
+        className="pointer-events-none absolute -right-24 top-1/4 h-[480px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(58,91,255,0.26)_0%,transparent_70%)]"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1060px] flex-col items-center px-5 text-center sm:px-8 [text-shadow:0_2px_28px_rgba(4,8,45,0.5)]">

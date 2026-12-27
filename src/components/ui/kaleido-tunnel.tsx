@@ -219,10 +219,10 @@ export function KaleidoTunnel({
       (navigator.hardwareConcurrency || 8) <= 4 ||
       ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
     const vs = shader(g.VERTEX_SHADER, VERTEX);
-    // Mobile/low-end uses 1 crisp sample (no smear) at higher pixel resolution so the tunnel stays razor-sharp AND fast.
+    // Desktop uses 2 crisp samples × 24 steps (6x faster than 8×36); mobile uses 1 sample × 18 steps.
     const fs = shader(
       g.FRAGMENT_SHADER,
-      makeFragment(isLowEnd ? 1 : 8, isLowEnd ? 18 : 36)
+      makeFragment(isLowEnd ? 1 : 2, isLowEnd ? 18 : 24)
     );
     const program = g.createProgram()!;
     g.attachShader(program, vs);
@@ -246,10 +246,10 @@ export function KaleidoTunnel({
       ])
     );
 
-    let quality = isLowEnd ? 0.85 : 0.66;
-    const maxScaleDpr = isLowEnd ? 1.5 : 1.5;
-    const minQuality = isLowEnd ? 0.62 : 0.36;
-    const maxQuality = isLowEnd ? 1.0 : 0.66;
+    let quality = isLowEnd ? 0.85 : 0.72;
+    const maxScaleDpr = isLowEnd ? 1.5 : 1.25;
+    const minQuality = isLowEnd ? 0.62 : 0.45;
+    const maxQuality = isLowEnd ? 1.0 : 0.78;
     const resize = () => {
       const b = host.getBoundingClientRect();
       const scale = Math.min(window.devicePixelRatio || 1, maxScaleDpr) * quality;

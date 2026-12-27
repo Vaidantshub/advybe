@@ -89,7 +89,7 @@ export const WorkSection: React.FC = () => {
                 aria-label={`View concept project: ${project.title}`}
               >
                 <ConceptMockup project={project} />
-                <span className="absolute left-4 top-4 rounded-full bg-[#080E38]/92 md:bg-[#080E38]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#BFD2FF] border border-white/20 md:backdrop-blur-xs">
+                <span className="absolute left-4 top-4 rounded-full bg-[#080E38]/92 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#BFD2FF] border border-white/20">
                   {project.conceptLabel}
                 </span>
               </button>

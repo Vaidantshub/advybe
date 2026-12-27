@@ -2,50 +2,61 @@ import React from 'react';
 import { LanyardTeam, type LanyardMember } from '@/components/ui/lanyard-team';
 import { CurvedUnderline } from '@/components/ui/curved-underline';
 
-// Clearly labeled studio role slots — swap names, photos, and bios with your real team details.
-const TEAM_SLOTS: LanyardMember[] = [
+// Team members: Utsav, Sakshi, and Riya requested by user; Aarav and Meera are editable placeholder slots.
+const TEAM_MEMBERS: LanyardMember[] = [
   {
-    id: 'strategy-lead',
-    name: 'Strategy Lead',
-    role: 'Brand & Growth Slot 01',
+    id: 'utsav',
+    name: 'Utsav',
+    role: 'Strategy & Growth Lead',
     accent: '#2027F2',
-    location: 'Positioning · GTM',
+    location: 'Brand · Positioning',
     badgeNumber: '001',
-    bio: 'Leads discovery, competitive positioning, and commercial campaign planning so every creative decision maps back to real business goals.',
-    skills: ['Brand Strategy', 'Funnel Design', 'Growth Audit'],
+    bio: 'Leads discovery, campaign direction, and growth strategy so every creative asset maps straight to measurable business outcomes.',
+    skills: ['Brand Strategy', 'Growth', 'Client Lead'],
     links: [{ label: 'WhatsApp', href: 'https://wa.me/919899298398' }],
   },
   {
-    id: 'creative-lead',
-    name: 'Creative Lead',
-    role: 'UGC & Video Slot 02',
+    id: 'sakshi',
+    name: 'Sakshi',
+    role: 'Social & Content Lead',
     accent: '#3458D4',
-    location: 'Reels · Art Direction',
+    location: 'Social · Storytelling',
     badgeNumber: '002',
-    bio: 'Directs short-form video production, scroll-stopping ad hooks, and cohesive visual systems crafted for modern social feeds.',
-    skills: ['UGC Ads', 'Short-Form Video', 'Art Direction'],
+    bio: 'Shapes consistent social calendars, audience-first storytelling, and sharp content angles built to keep brands impossible to scroll past.',
+    skills: ['Social Media', 'Content', 'Copywriting'],
     links: [{ label: 'WhatsApp', href: 'https://wa.me/919899298398' }],
   },
   {
-    id: 'performance-lead',
-    name: 'Performance Lead',
-    role: 'Paid Media Slot 03',
-    accent: '#1B2D9E',
-    location: 'Meta · Acquisition',
-    badgeNumber: '003',
-    bio: 'Owns audience testing, creative iteration loops, and disciplined acquisition tracking to turn attention into qualified inquiries.',
-    skills: ['Paid Social', 'Testing Loops', 'Reporting'],
-    links: [{ label: 'WhatsApp', href: 'https://wa.me/919899298398' }],
-  },
-  {
-    id: 'web-lead',
-    name: 'Web & UI Lead',
-    role: 'Engineering Slot 04',
+    id: 'riya',
+    name: 'Riya',
+    role: 'UGC & Video Lead',
     accent: '#FF6338',
-    location: 'React · Conversion UX',
+    location: 'Reels · Creative Ads',
+    badgeNumber: '003',
+    bio: 'Directs short-form video hooks, UGC creative scripts, and visual edits designed for modern social feeds and paid ad retention.',
+    skills: ['UGC Ads', 'Reels', 'Creative Direction'],
+    links: [{ label: 'WhatsApp', href: 'https://wa.me/919899298398' }],
+  },
+  {
+    id: 'aarav',
+    name: 'Aarav',
+    role: 'Performance Marketing',
+    accent: '#1B2D9E',
+    location: 'Paid Media · Testing',
     badgeNumber: '004',
-    bio: 'Builds fast, responsive, motion-crafted websites that look credible immediately and guide visitors smoothly toward an inquiry.',
-    skills: ['UI Systems', 'Web Dev', 'Motion Craft'],
+    bio: 'Manages audience testing, creative iteration loops, and disciplined campaign tracking to turn attention into qualified inquiries.',
+    skills: ['Paid Social', 'Analytics', 'Optimization'],
+    links: [{ label: 'WhatsApp', href: 'https://wa.me/919899298398' }],
+  },
+  {
+    id: 'meera',
+    name: 'Meera',
+    role: 'Web & UI Design',
+    accent: '#3E63DD',
+    location: 'Design · Frontend',
+    badgeNumber: '005',
+    bio: 'Crafts fast, responsive, conversion-focused websites and cohesive visual identities that earn instant credibility on every device.',
+    skills: ['Web Design', 'UI Systems', 'Frontend'],
     links: [{ label: 'WhatsApp', href: 'https://wa.me/919899298398' }],
   },
 ];
@@ -55,25 +66,25 @@ export const TeamSection: React.FC = () => {
     <LanyardTeam
       id="team"
       eyebrow="Our Team"
-      event="ADVYBE STUDIO"
+      event="ADVYBE"
       title={
         <>
-          Core studio{' '}
+          Meet the{' '}
           <span className="relative inline-block font-editorial-italic font-normal text-[#E6EEFF]">
-            disciplines.
+            AdVybe crew.
             <CurvedUnderline inView delay={0.2} />
           </span>
         </>
       }
-      description="Drag any lanyard to swing it or click to flip the badge. Core seat preview — swap in your real team names and portraits anytime."
-      members={TEAM_SLOTS}
+      description="Drag any lanyard to swing it or tap a badge to flip for skills and bio."
+      members={TEAM_MEMBERS}
       labels={{
         flip: 'Flip badge',
         flipBack: 'Show front',
-        about: 'Focus Area',
-        access: 'Studio Seat',
+        about: 'About',
+        access: 'AdVybe Crew',
       }}
-      className="hairline-t bg-[#070B2A]/82 md:bg-[#070B2A]/62 pb-16 sm:pb-24 md:backdrop-blur-xs"
+      className="hairline-t bg-[#070B2A]/82 pb-16 sm:pb-24"
     />
   );
 };

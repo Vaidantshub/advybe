@@ -757,7 +757,7 @@ export default function SilkSpiderCursor({
     scene.add(hemi)
     const key = new THREE.DirectionalLight(0xfff1de, 1.9)
     key.castShadow = true
-    key.shadow.mapSize.set(1024, 1024)
+    key.shadow.mapSize.set(512, 512)
     key.shadow.radius = 5
     key.shadow.bias = -0.0008
     key.shadow.normalBias = 0.6
@@ -1869,6 +1869,14 @@ export default function SilkSpiderCursor({
     let raf = 0
     let last = 0
     let acc = 0
+    let rectsDirty = true
+    let rectsCooldown = 0
+    const markRectsDirty = () => {
+      rectsDirty = true
+    }
+    window.addEventListener("scroll", markRectsDirty, { passive: true })
+    window.addEventListener("resize", markRectsDirty, { passive: true })
+
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
       const t = now / 1000
@@ -1879,13 +1887,19 @@ export default function SilkSpiderCursor({
       anchorScan -= dt
       if (anchorScan <= 0) {
         scanAnchors()
-        anchorScan = 1
+        anchorScan = 1.5
+        rectsDirty = true
       }
-      const wr = wrap.getBoundingClientRect()
-      rects.clear()
-      for (const e of anchorEls) {
-        const r = e.getBoundingClientRect()
-        rects.set(e, new DOMRect(r.left - wr.left, r.top - wr.top, r.width, r.height))
+      rectsCooldown -= dt
+      if (rectsDirty && rectsCooldown <= 0) {
+        const wr = wrap.getBoundingClientRect()
+        rects.clear()
+        for (const e of anchorEls) {
+          const r = e.getBoundingClientRect()
+          rects.set(e, new DOMRect(r.left - wr.left, r.top - wr.top, r.width, r.height))
+        }
+        rectsDirty = false
+        rectsCooldown = 0.08
       }
 
       if (!seeded) {
@@ -1898,15 +1912,15 @@ export default function SilkSpiderCursor({
       updateWebs()
       updateFly(dt)
 
-      // fixed 120 Hz silk steps
+      // fixed 120 Hz silk steps (capped to 2 substeps for smoother frame times)
       acc += dt
       let steps = 0
-      while (acc >= 1 / 120 && steps < 4) {
-        stepSilk(silk, 1 / 120, sp.t, rects, 4)
+      while (acc >= 1 / 120 && steps < 2) {
+        stepSilk(silk, 1 / 120, sp.t, rects, 3)
         acc -= 1 / 120
         steps++
       }
-      if (steps === 4) acc = 0
+      if (steps === 2) acc = 0
       for (let k = silk.threads.length - 1; k >= 0; k--) {
         const th = silk.threads[k]
         if (th.state === 2) {
@@ -1972,6 +1986,8 @@ export default function SilkSpiderCursor({
       window.removeEventListener("touchstart", tm)
       window.removeEventListener("touchmove", tm)
       window.removeEventListener("keydown", kd)
+      window.removeEventListener("scroll", markRectsDirty)
+      window.removeEventListener("resize", markRectsDirty)
       envTex.dispose()
       pmrem.dispose()
       renderer.dispose()
