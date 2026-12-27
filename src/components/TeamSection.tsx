@@ -73,6 +73,7 @@ export const TeamSection: React.FC = () => {
         about: 'Focus Area',
         access: 'Studio Seat',
       }}
+      className="hairline-t bg-[#070B2A]/82 md:bg-[#070B2A]/62 pb-16 sm:pb-24 md:backdrop-blur-xs"
     />
   );
 };
