@@ -52,6 +52,7 @@ export const StatementSection: React.FC = () => {
             <h2
               id="brand-statement-heading"
               data-statement-reveal
+              data-silk-anchor
               className="font-display text-[clamp(2rem,4.5vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.04em] text-white"
             >
               Good Marketing Gets Attention.{' '}

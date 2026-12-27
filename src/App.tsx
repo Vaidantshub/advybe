@@ -36,6 +36,8 @@ const ContactSection = lazy(() =>
 const Footer = lazy(() =>
   import('./components/Footer').then((m) => ({ default: m.Footer }))
 );
+// Lazy-load the Three.js spider cursor only on desktop/fine-pointer devices so mobile pays 0 kB.
+const SilkSpiderCursor = lazy(() => import('./components/ui/silk-spider-cursor'));
 
 function DeferredSection({
   children,
@@ -90,9 +92,30 @@ const ADVYBE_LAYERED_LINES = [
 
 export function App() {
   const [selectedService, setSelectedService] = useState('');
+  const [enableSpider, setEnableSpider] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(pointer: fine) and (min-width: 768px)');
+    const sync = () => setEnableSpider(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
 
   return (
     <div className="relative min-h-screen bg-[#09103D] text-[#F5F4F0] overflow-x-clip">
+      {enableSpider ? (
+        <Suspense fallback={null}>
+          <SilkSpiderCursor
+            silkColor="#E6EEFF"
+            bounceColor="#2027f2"
+            shadowColor="#040826"
+            seedWebs={3}
+            zIndex={40}
+          />
+        </Suspense>
+      ) : null}
       {/* Full-viewport vivid blue KaleidoTunnel background (sharp 1-sample mode on mobile, 8-sample on desktop) */}
       <div className="pointer-events-none fixed inset-0 z-0">
         <KaleidoTunnel

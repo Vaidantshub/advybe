@@ -56,6 +56,7 @@ export default function Header({ navigationData }: HeaderProps) {
       <div className="mx-auto flex max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <a
           href="#home"
+          data-silk-anchor
           onClick={() => setActiveTitle('Home')}
           className="rounded-sm focus-visible:outline-2"
           aria-label="AdVybe Home"
@@ -74,6 +75,7 @@ export default function Header({ navigationData }: HeaderProps) {
               <a
                 key={item.title}
                 href={item.href}
+                data-silk-anchor
                 onClick={() => setActiveTitle(item.title)}
                 className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors duration-200 ${
                   isActive
@@ -91,6 +93,7 @@ export default function Header({ navigationData }: HeaderProps) {
         <div className="hidden lg:flex items-center">
           <a
             href="#contact"
+            data-silk-anchor
             className="group inline-flex items-center gap-3 rounded-full bg-[#F5F4F0] pl-5 pr-1.5 py-1.5 font-display text-xs font-semibold text-[#090A0B] transition-colors duration-200 hover:bg-[#FF6338]"
           >
             <span>Let&apos;s Collaborate</span>

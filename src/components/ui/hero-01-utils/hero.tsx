@@ -52,6 +52,7 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
       <div className="relative z-10 mx-auto flex w-full max-w-[1060px] flex-col items-center px-5 text-center sm:px-8 [text-shadow:0_2px_28px_rgba(4,8,45,0.5)]">
         <h1
           data-hero01-reveal
+          data-silk-anchor
           className="font-display text-[clamp(2.25rem,7.4vw,6rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-white"
         >
           Making bold brands
@@ -65,6 +66,7 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
 
         <p
           data-hero01-reveal
+          data-silk-anchor
           className="mt-7 max-w-[54ch] text-base sm:text-lg leading-[1.6] text-[#DCE4FF]"
         >
           At AdVybe, we combine strategic marketing, high-performing creative, and digital
@@ -78,6 +80,7 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
         >
           <a
             href="#contact"
+            data-silk-anchor
             className="group inline-flex items-center gap-4 rounded-full bg-[#F5F4F0] pl-6 pr-1.5 py-1.5 font-display text-sm font-semibold text-[#080D34] shadow-[0_12px_32px_rgba(4,8,45,0.4)] transition-colors duration-200 hover:bg-[#FF6338]"
           >
             <span>Get Started</span>
